@@ -197,8 +197,37 @@ function Login() {
             width: '100%',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04)',
             border: '1px solid rgba(0, 0, 0, 0.06)',
-            animation: 'slideUp 0.25s ease-out'
+            animation: 'slideUp 0.25s ease-out',
+            position: 'relative'
           }}>
+            {/* Close Button */}
+            <button
+              onClick={() => setShowBetaModal(false)}
+              style={{
+                position: 'absolute',
+                top: '1rem',
+                right: '1rem',
+                background: 'transparent',
+                border: 'none',
+                fontSize: '1.5rem',
+                color: '#A3A3A3',
+                cursor: 'pointer',
+                padding: '0.25rem',
+                lineHeight: '1',
+                transition: 'all 0.15s ease-out'
+              }}
+              onMouseEnter={(e) => {
+                e.target.style.color = '#0A0A0A'
+                e.target.style.transform = 'rotate(90deg)'
+              }}
+              onMouseLeave={(e) => {
+                e.target.style.color = '#A3A3A3'
+                e.target.style.transform = 'rotate(0deg)'
+              }}
+            >
+              ×
+            </button>
+            
             {/* Logo */}
             <div style={{
               width: '48px',
@@ -376,7 +405,7 @@ function Login() {
               </button>
               
               <button
-                onClick={() => navigate('/')}
+                onClick={() => setShowBetaModal(false)}
                 style={{
                   padding: '0.75rem 1.5rem',
                   background: 'transparent',
@@ -399,7 +428,32 @@ function Login() {
                   e.target.style.color = '#525252'
                 }}
               >
-                ← Go Back to Home
+                Skip to Login →
+              </button>
+              
+              <button
+                onClick={() => navigate('/')}
+                style={{
+                  padding: '0.5rem',
+                  background: 'transparent',
+                  border: 'none',
+                  color: '#A3A3A3',
+                  fontSize: '0.875rem',
+                  fontWeight: '400',
+                  letterSpacing: '-0.01em',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease-out',
+                  fontFamily: 'inherit',
+                  textDecoration: 'underline'
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.color = '#0A0A0A'
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.color = '#A3A3A3'
+                }}
+              >
+                ← Back to Home
               </button>
             </div>
           </div>
